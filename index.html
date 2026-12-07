@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GharSe demo v3: home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo2.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script defer src="demo2.js"></script>
+</head>
+<body data-page="home" data-theme="cream">
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header data-chrome="header"></header>
+
+  <main id="main">
+    <!-- 1. HERO: loud. A sentence builder replaces the usual search bar. -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="hand" data-hero style="color:var(--cream)">mumbai's home makers, pinned up in one place</p>
+          <h1>Somebody <span class="pill"></span> near you is <span class="pill pill--teal"></span> <span class="hl">baking</span> right now.</h1>
+          <p class="hero__sub" data-hero>Bakers, potters and tailors working from their own kitchens, a few lanes away.</p>
+
+          <form class="finder" data-hero action="demo2-market.html">
+            <span>I'm after</span>
+            <select aria-label="What are you after" name="c">
+              <option value="bakes">bread</option><option value="pottery">pottery</option><option value="tailoring">a kurta</option><option value="pickles">pickles</option><option value="crafts">gifts</option>
+            </select>
+            <span>near</span>
+            <input aria-label="Your area" name="area" value="Andheri" autocomplete="off">
+            <button class="btn" type="submit">Go →</button>
+          </form>
+        </div>
+
+        <!-- placeholder tags: swap the photo boxes for illustrations later -->
+        <div class="hero__cluster" data-parallax="12">
+          <article class="tag tag--mini float" data-cat="bakes" style="--r:-5deg;left:0;top:30px;--d:0s">
+            <i class="tag__pin"></i>
+            <div class="tag__media"><span>photo</span></div>
+            <span class="stamp">₹180</span>
+            <div class="tag__body"><h3>Sourdough</h3><p class="tag__note">baked at 5am</p></div>
+          </article>
+          <article class="tag tag--mini float" data-cat="pottery" style="--r:4deg;right:0;top:120px;--d:-2s">
+            <i class="tag__pin"></i>
+            <div class="tag__media"><span>photo</span></div>
+            <span class="stamp">₹650</span>
+            <div class="tag__body"><h3>Chai cups</h3><p class="tag__note">no two alike</p></div>
+          </article>
+          <article class="tag tag--mini float" data-cat="tailoring" style="--r:-2deg;left:60px;bottom:0;--d:-4s">
+            <i class="tag__pin"></i>
+            <div class="tag__media"><span>photo</span></div>
+            <span class="stamp">₹1450</span>
+            <div class="tag__body"><h3>Block-print kurta</h3><p class="tag__note">made to order</p></div>
+          </article>
+          <span class="sticker sticker--hand live" style="right:6%;top:0;--r:5deg">baking now · 0.8 km</span>
+          <span class="sticker sticker--red" style="left:2%;bottom:36%;--r:-8deg">Verified</span>
+          <span class="hand hero__hint" aria-hidden="true">(go on, pick one up)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MARQUEE: reacts to scroll speed and direction -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Bakers</span><span>Potters</span><span>Tailors</span><span>Pickle makers</span><span>Jewellers</span><span>Crafters</span>
+        <span>Bakers</span><span>Potters</span><span>Tailors</span><span>Pickle makers</span><span>Jewellers</span><span>Crafters</span>
+      </div>
+    </div>
+
+    <!-- 3. LANE BOARD: a ready-by split-flap board. Rows are real text in the DOM; JS turns them into tiles. -->
+    <section class="lane" data-theme="cream">
+      <div class="wrap">
+        <div class="lane__head">
+          <h2>Coming out of kitchens <span class="hl">today.</span></h2>
+          <p class="hand">(ready-by times, straight from the makers)</p>
+        </div>
+
+        <div class="board-panel">
+          <div class="panel__rail"><span>Ready-by board &middot; Andheri lane</span><span class="live">updates live</span></div>
+          <div class="flap-head" aria-hidden="true"><span>Time</span><span>What</span><span>Who</span><span>Status</span></div>
+          <ol class="flap-rows" aria-label="Today's ready-by times">
+            <li class="flap-row" data-s="ready" data-time="07:30" data-item="Sourdough loaf" data-maker="Meena">
+              <span class="flap flap--time" data-w="5">07:30</span><span class="flap flap--item" data-w="14">Sourdough loaf</span><span class="flap flap--maker" data-w="7">Meena</span><span class="flap flap--status" data-w="6">Ready</span>
+            </li>
+            <li class="flap-row" data-s="making" data-time="08:15" data-item="Chai cups x4" data-maker="Sunita">
+              <span class="flap flap--time" data-w="5">08:15</span><span class="flap flap--item" data-w="14">Chai cups x4</span><span class="flap flap--maker" data-w="7">Sunita</span><span class="flap flap--status" data-w="6">Making</span>
+            </li>
+            <li class="flap-row" data-s="soon" data-time="09:00" data-item="Mango pickle" data-maker="Lata">
+              <span class="flap flap--time" data-w="5">09:00</span><span class="flap flap--item" data-w="14">Mango pickle</span><span class="flap flap--maker" data-w="7">Lata</span><span class="flap flap--status" data-w="6">Soon</span>
+            </li>
+            <li class="flap-row" data-s="soon" data-time="10:30" data-item="Printed kurta" data-maker="Farida">
+              <span class="flap flap--time" data-w="5">10:30</span><span class="flap flap--item" data-w="14">Printed kurta</span><span class="flap flap--maker" data-w="7">Farida</span><span class="flap flap--status" data-w="6">Soon</span>
+            </li>
+            <li class="flap-row" data-s="soon" data-time="11:45" data-item="Jute tote" data-maker="Rekha">
+              <span class="flap flap--time" data-w="5">11:45</span><span class="flap flap--item" data-w="14">Jute tote</span><span class="flap flap--maker" data-w="7">Rekha</span><span class="flap flap--status" data-w="6">Soon</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="lane__stats">
+          <div class="stat" style="--r:-2deg"><b class="count" data-count="120" data-suffix="+">120+</b><span>makers, real people</span></div>
+          <div class="stat" style="--r:1.5deg"><b class="count" data-count="9">9</b><span>neighbourhoods</span></div>
+          <div class="stat" style="--r:-1deg"><b style="color:var(--chilli)">0</b><span>warehouses</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SHELF: objects on planks. Labels are tags, not card titles. Shapes are stand-ins for art. -->
+    <section class="shelf" data-theme="sand">
+      <div class="wrap">
+        <div class="shelf__intro">
+          <h2>Start with what you need</h2>
+          <span class="hand">(tap anything on the shelf)</span>
+        </div>
+
+        <div class="shelf__row">
+          <a class="thing" href="demo2-market.html?c=bakes" style="--r:-3deg;--w:150px;--h:150px;--c:var(--orange)">
+            <span class="thing__shape"></span><span class="thing__label">bakes <small>34</small></span>
+          </a>
+          <a class="thing" href="demo2-market.html?c=pottery" style="--r:2deg;--w:130px;--h:150px;--c:var(--terracotta);--br:50% 50% 24px 24px / 44% 44% 24px 24px;--y:4px">
+            <span class="thing__shape shape--pot"></span><span class="thing__label">pottery <small>12</small></span>
+          </a>
+          <a class="thing" href="demo2-market.html?c=tailoring" style="--r:-1.5deg;--w:100px;--h:150px;--c:var(--teal);--br:14px">
+            <span class="thing__shape"></span><span class="thing__label">tailoring <small>21</small></span>
+          </a>
+          <a class="thing" href="demo2-market.html?c=pickles" style="--r:3deg;--w:110px;--h:130px;--c:var(--butter);--br:16px">
+            <span class="thing__shape shape--jar"></span><span class="thing__label">pickles <small>9</small></span>
+          </a>
+        </div>
+
+        <div class="shelf__row">
+          <a class="thing" href="demo2-market.html?c=pickles" style="--r:2deg;--w:140px;--h:110px;--c:var(--sage);--br:140px 140px 18px 18px / 110px 110px 18px 18px">
+            <span class="thing__shape"></span><span class="thing__label">spices <small>7</small></span>
+          </a>
+          <a class="thing" href="demo2-market.html?c=crafts" style="--r:-2deg;--w:120px;--h:120px;--c:var(--peach);--br:12px">
+            <span class="thing__shape shape--gift"></span><span class="thing__label">gifts <small>15</small></span>
+          </a>
+          <a class="thing" href="demo2-market.html?c=crafts" style="--r:3deg;--w:90px;--h:150px;--c:var(--chilli);--br:45px">
+            <span class="thing__shape"></span><span class="thing__label">crafts <small>18</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NOTICEBOARD: hang-tag cards, staggered. Rendered by demo2.js from sample data. -->
+    <section class="board" data-theme="cream">
+      <div class="wrap">
+        <div class="board__head">
+          <div class="note-title">
+            <p class="hand">pinned this week</p>
+            <h2>Fresh tags on the wall</h2>
+          </div>
+          <p class="hand board__aside">new tags every morning. most are gone by evening.</p>
+        </div>
+        <div class="tags" data-render="tags" data-limit="6" data-offset="1"></div>
+        <p style="margin-top:1rem"><a class="btn" href="demo2-market.html">See the whole wall →</a></p>
+      </div>
+    </section>
+
+    <!-- 6. LANE MAP: replaces the parcel story. Pins are real buttons; the card updates on select. -->
+    <div class="theme-zone" data-theme="teal">
+      <section class="lanes">
+        <div class="wrap">
+          <p class="hand">the lane, as the crow flies</p>
+          <h2>Everyone is <span class="hl">closer</span> than you think.</h2>
+
+          <div class="lanes__grid">
+            <div>
+              <div class="lanemap" id="lanemap">
+                <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <path id="st1" d="M-20,236 C180,206 360,300 560,262 S880,206 1020,250"/>
+                    <path id="st2" d="M300,-20 C334,120 282,330 322,480"/>
+                    <path id="st3" d="M650,-20 C626,140 708,320 676,480"/>
+                    <path id="st4" d="M-20,404 C200,372 420,432 560,374"/>
+                    <path id="st5" d="M780,-20 C820,90 880,150 1020,140"/>
+                  </defs>
+                  <g fill="none" stroke-linecap="round">
+                    <g stroke="#2A1E16" stroke-width="30"><use href="#st1"/><use href="#st2"/><use href="#st3"/><use href="#st4"/><use href="#st5"/></g>
+                    <g stroke="#F7EBD7" stroke-width="22"><use href="#st1"/><use href="#st2"/><use href="#st3"/><use href="#st4"/><use href="#st5"/></g>
+                    <g stroke="#2A1E16" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 12"><use href="#st1"/><use href="#st2"/><use href="#st3"/><use href="#st4"/><use href="#st5"/></g>
+                  </g>
+                  <g stroke="#2A1E16" stroke-width="3">
+                    <rect x="30" y="28" width="110" height="76" rx="14" fill="#F6C79B"/>
+                    <rect x="166" y="44" width="100" height="66" rx="14" fill="#BFD8C8"/>
+                    <rect x="36" y="132" width="88" height="56" rx="14" fill="#F5C84B"/>
+                    <rect x="352" y="30" width="104" height="70" rx="14" fill="#EFD9B8"/>
+                    <rect x="486" y="40" width="120" height="64" rx="14" fill="#F6C79B"/>
+                    <circle cx="420" cy="152" r="30" fill="#BFD8C8"/>
+                    <rect x="500" y="140" width="110" height="70" rx="14" fill="#F5C84B"/>
+                    <rect x="690" y="36" width="62" height="130" rx="14" fill="#BFD8C8"/>
+                    <rect x="850" y="26" width="122" height="56" rx="14" fill="#F6C79B"/>
+                    <rect x="720" y="290" width="110" height="70" rx="14" fill="#EFD9B8"/>
+                    <rect x="862" y="282" width="100" height="80" rx="14" fill="#F5C84B"/>
+                    <rect x="30" y="274" width="100" height="80" rx="14" fill="#F6C79B"/>
+                    <rect x="162" y="284" width="110" height="66" rx="14" fill="#BFD8C8"/>
+                    <rect x="352" y="310" width="100" height="52" rx="14" fill="#F5C84B"/>
+                    <rect x="486" y="306" width="116" height="48" rx="14" fill="#EFD9B8"/>
+                    <rect x="724" y="392" width="100" height="48" rx="14" fill="#F6C79B"/>
+                    <rect x="862" y="394" width="100" height="46" rx="14" fill="#BFD8C8"/>
+                    <circle cx="150" cy="416" r="26" fill="#BFD8C8"/>
+                  </g>
+                  <g fill="none" stroke="#F7EBD7" stroke-opacity=".6" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round">
+                    <circle cx="420" cy="267" r="100"/><circle cx="420" cy="267" r="250"/><circle cx="420" cy="267" r="400"/>
+                  </g>
+                  <circle class="ring-pulse" cx="420" cy="267" r="46" fill="none" stroke="#F5C84B" stroke-width="4"/>
+                  <text class="map-label" x="510" y="316" text-anchor="middle">2 km</text>
+                  <text class="map-label" x="626" y="128" text-anchor="middle">5 km</text>
+                  <text class="map-label" x="778" y="446" text-anchor="middle">8 km</text>
+                </svg>
+
+                <span class="here" style="left:42%;top:58%"></span>
+                <span class="sticker sticker--hand" style="left:42%;top:58%;margin:-14px 0 0 -124px;--r:-5deg">you're here</span>
+
+                <button class="pin" type="button" aria-pressed="true" style="--x:51%;--y:51%" data-name="Meena's Kitchen" data-role="baker" data-area="Andheri West" data-tag="baking since 5am" data-stars="4.8" data-orders="112" data-km="2.1" data-note="Sourdough, baked at 5am. Packed while it's still warm."><span class="pin__head"><b>M</b></span><span class="pin__lbl">Meena</span><span class="sr-only"> Meena's Kitchen, 2.1 km</span></button>
+                <button class="pin" type="button" aria-pressed="false" style="--x:28%;--y:78%" data-name="Lata's Pantry" data-role="pickle maker" data-area="Dadar" data-tag="her mother-in-law checked" data-stars="4.7" data-orders="86" data-km="3.4" data-note="Mango pickle, her mother-in-law's recipe. She checked."><span class="pin__head"><b>L</b></span><span class="pin__lbl">Lata</span><span class="sr-only"> Lata's Pantry, 3.4 km</span></button>
+                <button class="pin" type="button" aria-pressed="false" style="--x:63%;--y:84%" data-name="Sunita Pottery" data-role="potter" data-area="Bandra West" data-tag="spinning since 2019" data-stars="4.9" data-orders="212" data-km="4.8" data-note="Chai cups thrown on my balcony wheel. No two are twins."><span class="pin__head"><b>S</b></span><span class="pin__lbl">Sunita</span><span class="sr-only"> Sunita Pottery, 4.8 km</span></button>
+                <button class="pin" type="button" aria-pressed="false" style="--x:72%;--y:44%" data-name="Farida Stitches" data-role="tailor" data-area="Kurla" data-tag="stitching till late" data-stars="4.6" data-orders="64" data-km="6.2" data-note="Block-print kurtas, made to order. I'll message you the date."><span class="pin__head"><b>F</b></span><span class="pin__lbl">Farida</span><span class="sr-only"> Farida Stitches, 6.2 km</span></button>
+                <button class="pin" type="button" aria-pressed="false" style="--x:8%;--y:90%" data-name="Rekha Crafts" data-role="crafter" data-area="Malad" data-tag="three evenings a piece" data-stars="4.5" data-orders="41" data-km="7.5" data-note="Jute totes with hand-stitched handles. Holds a week of vegetables."><span class="pin__head"><b>R</b></span><span class="pin__lbl">Rekha</span><span class="sr-only"> Rekha Crafts, 7.5 km</span></button>
+              </div>
+              <p class="hand lanemap__hint">(tap a pin. not to scale, obviously.)</p>
+            </div>
+
+            <aside class="visit pin-card" id="pincard" aria-live="polite" aria-label="Selected maker">
+              <span class="sticker sticker--red" data-f="km" style="--r:8deg">2.1 km</span>
+              <h3 data-f="name">Meena's Kitchen</h3>
+              <p class="hand" data-f="tag">baking since 5am</p>
+              <dl><dt data-f="area">Andheri West</dt><dt> · </dt><dd data-f="role">baker</dd><br><dt>★ <span data-f="stars">4.8</span> · </dt><dd><span data-f="orders">112</span> orders</dd></dl>
+              <p class="tag__note" data-f="note">“Sourdough, baked at 5am. Packed while it's still warm.”</p>
+              <a class="btn" href="demo2-market.html">See their tags →</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 7. NOTES: sample copy, replace with real reviews -->
+    <section class="notes" data-theme="sand">
+      <div class="wrap">
+        <h2>Overheard on the lane</h2>
+        <div class="notes__wall">
+          <figure class="note"><blockquote>“Ordered at 4, picked up at 6. Still warm. I'm never buying bread from a packet again.”</blockquote><cite>Riya, Versova</cite></figure>
+          <figure class="note"><blockquote>“I sell thirty cups a week now. My neighbours found me before my relatives did.”</blockquote><cite>Sunita, potter in Bandra</cite></figure>
+          <figure class="note"><blockquote>“Got a date, not a guess.”</blockquote><cite>Imran, Kurla</cite></figure>
+          <figure class="note"><blockquote>“The pickle jar came with a handwritten label. Small thing. Big smile.”</blockquote><cite>Dev, Dadar</cite></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SELLER CTA: a visiting card, not a banner -->
+    <section class="cta" data-theme="cream">
+      <div class="wrap cta__grid">
+        <div>
+          <p class="hand" style="color:var(--terracotta)">for the ones who make things</p>
+          <h2>Make something at home? <span class="hl">Pin a tag.</span></h2>
+          <p>List your first product in ten minutes. No shop to build, and nothing to pay until you sell.</p>
+          <a class="btn btn--ink" href="#">Pin your first tag →</a>
+        </div>
+        <aside class="visit" aria-label="Example seller card">
+          <span class="sticker sticker--red" style="--r:8deg">you, soon</span>
+          <h3>Meena's Kitchen</h3>
+          <p class="hand">baking since 5am</p>
+          <dl><dt>Andheri West · </dt><dd>baker</dd><br><dt>★ 4.8 · </dt><dd>112 orders</dd></dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer data-chrome="footer"></footer>
+
+</body>
+</html>
